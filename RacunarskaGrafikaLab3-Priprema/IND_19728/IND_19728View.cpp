@@ -532,6 +532,10 @@ void CIND19728View::OnDraw(CDC* pDC)
         RGB(255, 255, 255)
     );
 
+
+    if (m_showGrid)
+        DrawGrid(&memDC);
+
     const float DEG = PI / 180.0f;
 
     // Redosled delova po mestima u slagalici
@@ -548,7 +552,7 @@ void CIND19728View::OnDraw(CDC* pDC)
         -72.0f,
         -19.0f,
         76.0f,
-        -115.0f,
+        -113.0f,
         125.0f,
         -161.0f,
         -107.0f
@@ -583,12 +587,6 @@ void CIND19728View::OnDraw(CDC* pDC)
         2.0f, -5.0f, -3.0f,
         -9.0f,  0.0f,  8.0f
     };
-
-
-    const float startX = 25.0f;
-    const float startY = 25.0f;
-    const float tile = 150.0f;
-    const float pieceScale = 1.0f;
 
     // Osam sivih delova
 
@@ -643,7 +641,7 @@ void CIND19728View::OnDraw(CDC* pDC)
             &memDC,
             m_images[i],
             m_pieceX,
-            m_pieceY,
+            m_pieceY-8.0f,
             angles[i] * DEG,
             sx,
             sy,
@@ -678,9 +676,6 @@ void CIND19728View::OnDraw(CDC* pDC)
 
     // Prenos gotovog kadra na prozor
 
-    if (m_showGrid)
-    DrawGrid(&memDC);
-
     pDC->BitBlt(
         0, 0, width, height,
         &memDC, 0, 0,
@@ -697,7 +692,7 @@ void CIND19728View::OnKeyDown(
     UINT nRepCnt,
     UINT nFlags)
 {
-    const float STEP = 10.0f;
+    const float STEP = 3.0f;
 
     bool changed = true;
 
